@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<!-- saved from url=(0072)http://s2.shishengyun.com/Src/PlatForm/Personal/PHTest_StudentScore.aspx -->
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<title>
+		2025年体测成绩
+	</title>
+	<meta name="renderer" content="webkit">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<meta name="viewport"
+		content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0">
+	<link rel="stylesheet" href="./layui.css" media="all">
+	<link rel="stylesheet" href="./admin.css" media="all">
+	<!--[if lt IE 9]>
+<script src="/Src/PlatForm/js/html5shiv.js" type="text/javascript" charset="utf-8"></script>
+<script src="/Src/PlatForm/js/respond.min.js" type="text/javascript" charset="utf-8"></script>
+<![endif]-->
+	<link rel="stylesheet" href="./template.css" media="all">
+	<script type="text/javascript" src="./echarts.min.js"></script>
+	<!-- Uncomment this line if you want to dataTool extension
+    <script type="text/javascript" src="../../js/echarts/dataTool.min.js"></script>
+    -->
+	<!-- Uncomment this line if you want to use gl extension
+    <script type="text/javascript" src="../../js/echarts/echarts-gl.min.js"></script>
+    -->
+	<!-- Uncomment this line if you want to echarts-stat extension
+    <script type="text/javascript" src="../../js/echarts/ecStat.min.js"></script>
+    -->
+	<!--图标样式和字体样式-->
+	<link rel="stylesheet" href="./ionicons.min.css">
+	<link rel="stylesheet" href="./m_fotter.css">
+	<link id="layuicss-layer" rel="stylesheet" href="./layer.css" media="all">
+</head>
+
+<body>
+	<form method="post" action="http://s2.shishengyun.com/Src/PlatForm/Personal/PHTest_StudentScore.aspx" id="form1"
+		class="layui-form">
+		<div class="aspNetHidden">
+			<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE"
+				value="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">
+		</div>
+
+		<div class="aspNetHidden">
+
+			<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="0B832F51">
+		</div>
+		<div class="layui-form layui-hide"
+			style="height:650px;text-align:center;vertical-align: middle;padding:100px 0px 0px 0px;">
+			<div
+				style="text-align:center;vertical-align: middle;font-size: 20px;margin:0 auto;border:1px dashed #999;width:260px;height:220px; padding:10px;border-radius:20px;background:#F7F7F7;">
+				<br><br><i class="icon ion-ios-body" style="font-size: 60px; "></i><br><br>
+				暂未开放体测成绩查询！
+			</div>
+		</div>
+		<div class="layui-fluid">
+			<div class="layui-row layui-col-space10">
+				<div id="divMessage1"
+					style="text-align:left;margin:20px 0px 10px 20px;border:1px dashed #FF0000;width:90%;height:30px; padding:10px;border-radius:10px;background:#FFF4DC;display:none;">
+					<i class="layui-icon layui-icon-tips" style="font-size: 20px; color: #ff0000;">
+
+					</i>
+				</div>
+				<div class="layui-col-md7 ">
+					<div style="display:inline-block;width:40%;vertical-align: top;padding:3px 0px 0px 10px;">
+						<h4 class="layadmin-homepage-font"><b><span id="lblStudentName">唐一璇</span></b></h4>
+						<h4><span id="lblStudentNO">2022101068</span></h4>
+						<p class="layadmin-homepage-min-font layui-hide">
+							<span id="lblClassName">22级信息科学技术学院<br>大四</span>
+						</p>
+					</div>
+					<div style="display:inline-block;width:20%;">
+						<div class="layadmin-homepage-panel" style="margin:-15px 0px 0px 0px;">
+							<div class="text-center">
+								<div class="layadmin-homepage-pad-ver ">
+									<font style="width:64px"><img id="imgPersonalIcon" class="layadmin-homepage-pad-img"
+											src="./sex1.png" style="height:60px;width:60px;"></font>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div style="display:inline-block;width:38%;text-align:right;float:right;padding-top:5px;display:none;"
+						id="DemoTab">
+						<a onclick="return showFilter(&#39;on&#39;);"><i class="icon ion-ios-list"
+								style="font-size:14px;"></i> 更多</a>&nbsp;&nbsp;&nbsp;
+					</div>
+					<div class="layui-card" style="margin:-30px 0px 0px 0px;">
+						<div class="layui-card-body">
+							<div id="container"
+								style="height: 220px; -webkit-tap-highlight-color: transparent; user-select: none;"
+								_echarts_instance_="ec_1766547336564">
+								<div
+									style="position: relative; width: 857px; height: 220px; padding: 0px; margin: 0px; border-width: 0px; cursor: default;">
+									<canvas data-zr-dom-id="zr_0" width="1885" height="484"
+										style="position: absolute; left: 0px; top: 0px; width: 857px; height: 220px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas>
+								</div>
+							</div>
+							<script type="text/javascript">
+								var dom = document.getElementById('container');
+								var myChart = echarts.init(dom, null, {
+									renderer: 'canvas',
+									useDirtyRect: false
+								});
+								var app = {};
+
+								var option;
+
+								option = {
+									series: [
+										{
+											type: 'gauge',
+											center: ['50%', '65%'],
+											startAngle: 200,
+											endAngle: -20,
+											min: 0,
+											max: 100,
+											splitNumber: 10,
+											itemStyle: {
+												color: '#009688'
+											},
+											progress: {
+												show: true,
+												width: 20
+											},
+											pointer: {
+												show: false
+											},
+											axisLine: {
+												lineStyle: {
+													width: 20
+												}
+											},
+											axisTick: {
+												distance: -30,
+												splitNumber: 5,
+												lineStyle: {
+													width: 1,
+													color: '#999'
+												}
+											},
+											splitLine: {
+												distance: -35,
+												length: 5,
+												lineStyle: {
+													width: 3,
+													color: '#999'
+												}
+											},
+											axisLabel: {
+												distance: 0,   // 数字位置
+												color: '#999',
+												fontSize: 10
+											},
+											anchor: {
+												show: false
+											},
+											title: {
+												show: true,
+												fontSize: 20
+											},
+											detail: {
+												valueAnimation: true,
+												width: '100%',
+												lineHeight: 40,
+												borderRadius: 8,
+												offsetCenter: [0, '-15%'],
+												fontSize: 25,
+												fontWeight: 'bolder',
+												formatter: '{value} 分',
+												color: 'auto'
+											},
+											data: [
+												{
+													value: 77.7,
+													name: '及格'
+												}
+											]
+										}
+									]
+								};
+
+								if (option && typeof option === 'object') {
+									myChart.setOption(option);
+								}
+								window.addEventListener('resize', myChart.resize);
+							</script>
+							<div style="margin:-30px 0px 0px 0px;">
+
+								<div id="divExemptTestMsg"
+									style="text-align:left;margin:10px 0px 20px 0px;border:1px dashed #CCC;padding:10px;border-radius:5px;display:none;">
+									<i class="layui-icon layui-icon-tips" style="font-size: 13px; ">
+
+									</i>
+								</div>
+								<table class="layui-table" lay-size="sm" border="0" cellpadding="0" cellspacing="0"
+									lay-skin="line" style="border-left:0px;border-right:0px;border-top:0px;">
+									<tbody>
+										<tr style="border-bottom:2px #999 solid;">
+											<td width="60" nowrap="nowrap"><b>测试项目</b></td>
+											<td align="center"><b>成绩</b></td>
+											<td width="80" align="center"><b>得分/等级</b></td>
+											<td width="50" align="center"><b>分值</b></td>
+										</tr>
+										<tr>
+											<td>身高</td>
+											<td align="center"><span id="lblHeight"
+													class="div-scroe-value">183.2</span>厘米</td>
+											<td rowspan="2" align="center" nowrap="nowrap"><span id="lblBMI_Score"
+													class="layui-btn layui-btn-xs layui-btn-score">80</span><span
+													id="lblBMI_Grade"
+													class="layui-btn layui-btn-xs layui-btn-grade">超重</span></td>
+											<td rowspan="2" align="center" nowrap="nowrap"><span
+													id="lblBMI_SingleScore">12</span></td>
+										</tr>
+										<tr>
+											<td>体重</td>
+											<td align="center"><span id="lblWeight"
+													class="div-scroe-value">81.1</span>公斤</td>
+										</tr>
+										<tr>
+											<td>肺活量</td>
+											<td align="center" width="80" nowrap="nowrap"><span id="lblVitalCapacity"
+													class="div-scroe-value">4900</span>毫升</td>
+											<td align="center"><span id="lblVitalCapacity_Score"
+													class="layui-btn layui-btn-normal layui-btn-xs layui-btn-score">90</span><span
+													id="lblVitalCapacity_Grade"
+													class="layui-btn layui-btn-normal layui-btn-xs layui-btn-grade">优秀</span>
+											</td>
+											<td align="center"><span id="lblVitalCapacity_SingleScore">13.5</span></td>
+										</tr>
+										<tr>
+											<td nowrap="nowrap">50米跑</td>
+											<td align="center" nowrap="nowrap"><span id="lblFiftyMeterRace"
+													class="div-scroe-value">7</span>秒　</td>
+											<td align="center"><span id="lblFiftyMeterRace_Score"
+													class="layui-btn layui-btn-xs layui-btn-score">80</span><span
+													id="lblFiftyMeterRace_Grade"
+													class="layui-btn layui-btn-xs layui-btn-grade">良好</span></td>
+											<td align="center"><span id="lblFiftyMeterRace_SingleScore">16</span></td>
+										</tr>
+										<tr>
+											<td nowrap="nowrap">坐位体前屈</td>
+											<td align="center" nowrap="nowrap"><span id="lblSitAndReach"
+													class="div-scroe-value">21.5</span>厘米</td>
+											<td align="center"><span id="lblSitAndReach_Score"
+													class="layui-btn layui-btn-normal layui-btn-xs layui-btn-score">90</span><span
+													id="lblSitAndReach_Grade"
+													class="layui-btn layui-btn-normal layui-btn-xs layui-btn-grade">优秀</span>
+											</td>
+											<td align="center"><span id="lblSitAndReach_SingleScore">9</span></td>
+										</tr>
+										<tr>
+											<td nowrap="nowrap">立定跳远</td>
+											<td align="center" nowrap="nowrap"><span id="lblLongJump"
+													class="div-scroe-value">210</span>厘米</td>
+											<td align="center"><span id="lblLongJump_Score"
+													class="layui-btn layui-btn-xs layui-btn-score">60</span><span
+													id="lblLongJump_Grade"
+													class="layui-btn layui-btn-xs layui-btn-grade">及格</span></td>
+											<td align="center"><span id="lblLongJump_SingleScore">6</span></td>
+										</tr>
+										<tr class="layui-hide">
+											<td>跳绳</td>
+											<td align="center" nowrap="nowrap"><span id="lblRopeSkipping"
+													class="div-scroe-value"></span>次　</td>
+											<td align="center"><span id="lblRopeSkipping_Score"></span><span
+													id="lblRopeSkipping_Grade"></span></td>
+											<td align="center"><span id="lblRopeSkipping_SingleScore"></span><span
+													id="lblPlusScore13"></span></td>
+										</tr>
+										<tr>
+											<td>引体向上</td>
+											<td align="center" nowrap="nowrap"><span id="lblChinning"
+													class="div-scroe-value">11</span>次　</td>
+											<td align="center"><span id="lblChinning_Score"
+													class="layui-btn layui-btn-xs layui-btn-score">60</span><span
+													id="lblChinning_Grade"
+													class="layui-btn layui-btn-xs layui-btn-grade">及格</span></td>
+											<td align="center"><span id="lblChinning_SingleScore">6</span><span
+													id="lblPlusScore11"></span></td>
+										</tr>
+										<tr class="layui-hide">
+											<td nowrap="nowrap">仰卧起坐</td>
+											<td align="center" nowrap="nowrap"><span id="lblSitUps"
+													class="div-scroe-value"></span>次　</td>
+											<td align="center"><span id="lblSitUps_Score"></span><span
+													id="lblSitUps_Grade"></span></td>
+											<td align="center"><span id="lblSitUps_SingleScore">0</span><span
+													id="lblPlusScore12"></span></td>
+										</tr>
+										<tr>
+											<td nowrap="nowrap">1000米跑</td>
+											<td align="center" nowrap="nowrap"><span id="lblKiloMeterRace"
+													class="div-scroe-value">3.50</span>分.秒</td>
+											<td align="center"><span id="lblKiloMeterRace_Score"
+													class="layui-btn layui-btn-xs layui-btn-score">76</span><span
+													id="lblKiloMeterRace_Grade"
+													class="layui-btn layui-btn-xs layui-btn-grade">及格</span></td>
+											<td align="center"><span id="lblKiloMeterRace_SingleScore">15.2</span><span
+													id="lblPlusScore21"></span></td>
+										</tr>
+										<tr class="layui-hide">
+											<td nowrap="nowrap">800米跑</td>
+											<td align="center" nowrap="nowrap"><span id="lblEightHundredMeterRace"
+													class="div-scroe-value"></span>分.秒</td>
+											<td align="center"><span id="lblEightHundredMeterRace_Score"></span><span
+													id="lblEightHundredMeterRace_Grade"></span></td>
+											<td align="center"><span
+													id="lblEightHundredMeterRace_SingleScore">0</span><span
+													id="lblPlusScore22"></span></td>
+										</tr>
+										<tr class="layui-hide">
+											<td nowrap="nowrap">50米×8往返跑</td>
+											<td align="center" nowrap="nowrap"><span id="lblShuttleRun"
+													class="div-scroe-value"></span>分.秒</td>
+											<td align="center"><span id="lblShuttleRun_Score"></span><span
+													id="lblShuttleRun_Grade"></span></td>
+											<td align="center"><span id="lblShuttleRun_SingleScore"></span></td>
+										</tr>
+										<tr class="layui-hide" style="border-top:2px #999 solid;">
+											<td colspan="2" height="30"><b>标准分</b></td>
+											<td align="center" nowrap="nowrap"><span id="lblGrade">及格</span></td>
+											<td align="center" nowrap="nowrap"><span id="lblScore">77.7</span>分</td>
+										</tr>
+										<tr bgcolor="#D9FDD8" style="border-top:2px #999 solid;">
+											<td colspan="2" height="30"><b>总分</b></td>
+											<td align="center" nowrap="nowrap"><b><span id="lblTotalGrade">及格</span></b>
+											</td>
+											<td align="center" nowrap="nowrap"><b><span id="lblTotalScore">77.7
+														分</span></b></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+					<div class="layui-card layui-hide"
+						style="margin: -5px 0px 0px 0px; border: 1px dashed #FF0000;height:80px;background:#FFF4DC;">
+						<div class="layui-card-body" style="height:80px;">
+							<div class="layadmin-homepage-panel">
+								<div class="text-center">
+									<table width="100%" border="0" cellspacing="0" cellpadding="0" height="80">
+										<tbody>
+											<tr>
+												<td align="center" width="50%" valign="middle">
+													<font style="font-size:35px"><span id="divScore"
+															class="layadmin-homepage-font">77.7</span></font>分
+												</td>
+												<td width="1" bgcolor="#999"></td>
+												<td align="center" valign="middle">
+													<font style="font-size:28px"><span id="divGrade">及格</span></font>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="layui-col-md7 layui-hide">
+					<div class="layui-card" style="margin-top:3px;">
+						<div class="layui-card-body" style="padding:5px 10px 10px 10px;">
+							<table class="layui-table" lay-size="sm" border="0" cellpadding="0" cellspacing="0"
+								lay-skin="line" style="border-left:0px;border-right:0px;border-top:0px;">
+								<tbody>
+									<tr style="border-bottom:2px #999 solid;">
+										<td width="23%" align="center">&nbsp;</td>
+										<td width="30%"><b>项目</b></td>
+										<td width="24%" align="center"><b>左眼</b></td>
+										<td width="24%" align="center"><b>右眼</b></td>
+									</tr>
+									<tr>
+										<td rowspan="4" align="center"><img src="./P112.png" border="0" width="45"></td>
+										<td>裸眼视力</td>
+										<td align="center"><strong><span id="lblLeftEyeVision"
+													class="div-scroe-value"></span></strong></td>
+										<td align="center"><strong><span id="lblRightEyeVision"
+													class="div-scroe-value"></span></strong></td>
+									</tr>
+									<tr>
+										<td>球镜 <strong>S</strong></td>
+										<td align="center"><strong><span id="lblLeftEyeSpherical"></span></strong></td>
+										<td align="center"><strong><span id="lblRightEyeSpherical"></span></strong></td>
+									</tr>
+									<tr>
+										<td>柱镜 <strong>C</strong></td>
+										<td align="center"><strong><span id="lblLeftEyeColumn"></span></strong></td>
+										<td align="center"><strong><span id="lblRightEyeColumn"></span></strong></td>
+									</tr>
+									<tr>
+										<td>轴位 <strong>A</strong></td>
+										<td align="center"><strong><span id="lblLeftEyeAxis"></span></strong></td>
+										<td align="center"><strong><span id="lblRightEyeAxis"></span></strong></td>
+									</tr>
+									<tr style="border-top:2px #999 solid;">
+										<td align="center">是否为</td>
+										<td nowrap="nowrap">角膜镜佩戴者</td>
+										<td align="center"><strong><span id="lblKeratoscope"></span></strong></td>
+										<td align="center">&nbsp;</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+				<div class="layui-col-md7 layui-hide">
+					<div class="layui-card">
+						<div class="layui-card-header">&nbsp;&nbsp;&nbsp;<b>提示</b>
+						</div>
+						<div class="layui-card-body">
+							<div class="layui-form-item" style="font-size:13px;">
+								<div class="layui-form-mid">
+									<div class="test-table-operate-btn">
+										<span id="lblTips"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="layui-layer-shade " id="layui-layer-shade12" times="12"
+			style="z-index: 2; background-color:#333; opacity: 1.0;display:none;">
+			<br>
+			<div class="layui-fluid">
+				<div class="layui-col-md4">
+					<div class="layui-card" style="margin:auto;width:230px;font-size:16px;padding:0px 0px 0px 5px;">
+						<div>&nbsp;
+						</div>
+
+						<a href="http://s2.shishengyun.com/Src/PlatForm/Personal/PHTest_ExercisePrescription.aspx">
+							<div class="layui-card-header">
+								<i class="icon ion-md-heart-half"></i> 运动处方
+								<span class="layuiadmin-span-color"><i class="icon ion-ios-arrow-forward"
+										style="font-size:12px;"></i></span>
+							</div>
+						</a>
+
+						<a href="http://s2.shishengyun.com/Src/PlatForm/Personal/PHTest_Standard.aspx">
+							<div class="layui-card-header">
+								<i class="icon ion-ios-medal"></i> 评分标准
+								<span class="layuiadmin-span-color"><i class="icon ion-ios-arrow-forward"
+										style="font-size:12px;"></i></span>
+							</div>
+						</a>
+						<a
+							href="http://s2.shishengyun.com/Src/PlatForm/Personal/PHTest_StudentScore_H.aspx?DataYear=2024">
+							<div class="layui-card-header"><i class="icon ion-md-time"></i> 2024年体测成绩 <span
+									class="layuiadmin-span-color"><i class="icon ion-ios-arrow-forward"
+										style="font-size:14px;"></i></span></div>
+						</a><a
+							href="http://s2.shishengyun.com/Src/PlatForm/Personal/PHTest_StudentScore_H.aspx?DataYear=2023">
+							<div class="layui-card-header"><i class="icon ion-md-time"></i> 2023年体测成绩 <span
+									class="layuiadmin-span-color"><i class="icon ion-ios-arrow-forward"
+										style="font-size:14px;"></i></span></div>
+						</a><a
+							href="http://s2.shishengyun.com/Src/PlatForm/Personal/PHTest_StudentScore_H.aspx?DataYear=2022">
+							<div class="layui-card-header"><i class="icon ion-md-time"></i> 2022年体测成绩 <span
+									class="layuiadmin-span-color"><i class="icon ion-ios-arrow-forward"
+										style="font-size:14px;"></i></span></div>
+						</a>
+						<div>&nbsp;
+						</div>
+					</div>
+					<div style="margin:auto;text-align:center;height:50px;width:200px;"><br><br><a
+							onclick="return showFilter(&#39;off&#39;);"><i class="layui-icon layui-icon-close"
+								style="font-size: 30px; color: #FFF;"></i></a></div>
+				</div>
+			</div>
+		</div>
+		<br><br><br><br>
+		<!-- <div class="phone" id="phone" style="display:none;">	 -->
+		<div class="phone" id="phone" style="display:none;">
+			<div class="page"></div>
+			<nav><!--
+    <div class="wave-wrap">
+      <svg version="1.1" id="wave" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 119 26">
+          <path class="path" d="M120.8,26C98.1,26,86.4,0,60.4,0C35.9,0,21.1,26,0.5,26H120.8z"/>
+        </svg>
+    </div>-->
+				<ul class="list-wrap">
+					<li data-color="#FFF" title="体测成绩" class="active">
+						<i class="icon ion-ios-body"></i>
+						<span style="padding-top:4px;">体测</span>
+					</li>
+					<li data-color="#FFF" title="免测申请">
+						<i class="icon ion-md-medkit"></i>
+						<span style="padding-top:4px;">免测</span>
+					</li>
+					<li data-color="#FFF" title="体测预约">
+						<i class="icon ion-md-alarm"></i>
+						<span style="padding-top:4px;">预约</span>
+					</li>
+					<!--
+      <li data-color="#FFF" title="俱乐部">
+        <i class="icon ion-ios-basketball"></i>
+          <span>俱乐部</span>
+      </li>
+	  -->
+					<li data-color="#FFF" title="体育课">
+						<i class="icon ion-md-basketball"></i>
+						<span style="padding-top:4px;">体育课</span>
+					</li>
+					<li data-color="#FFF" title="主页">
+						<i class="icon ion-md-home"></i>
+						<span style="padding-top:4px;">主页</span>
+					</li>
+				</ul>
+			</nav>
+		</div>
+		<script src="./jquery.min.js"></script>
+		<script src="./m_fotter.js"></script>
+
+		<script type="text/javascript">
+			var dis = $(".list-wrap li").eq(0);
+
+			// align the wave
+			align(dis);
+
+			// align the wave on click
+			$(".list-wrap li").click(function () {
+				dis = $(this);
+				var index = dis.index();
+				ReturnUrl(index);
+				align(dis);
+			});
+
+		</script>
+		<script language="javascript">
+			< !-
+
+			//-->
+		</script>
+		<script src="./layui.js"></script>
+		<script>
+				layui.use('layer', function () { //独立版的layer无需执行这一句
+					var $ = layui.jquery, layer = layui.layer; //独立版的layer无需执行这一句
+
+					//触发事件
+					var active = {
+						confirmTrans: function () {
+							alert(10);
+						}
+					};
+
+					$('#layerDemo .layui-btn').on('click', function () {
+						var othis = $(this), method = othis.data('method');
+						active[method] ? active[method].call(this, othis) : '';
+					});
+
+					//多窗口模式 - esc 键
+					$(document).on('keyup', function (e) {
+						if (e.keyCode === 27) {
+							layer.close(layer.escIndex ? layer.escIndex[0] : 0);
+						}
+					});
+				});
+		</script>
+
+		<script>
+			layui.use('element', function () {
+				var $ = layui.jquery
+					, element = layui.element; //Tab的切换功能，切换事件监听等，需要依赖element模块
+
+			});
+
+			if (showPhoneCode == "true") {
+				document.getElementById("DemoTab").style.display = "";  // 显示
+			}
+			else {
+				document.getElementById("DemoTab").style.display = "none";         // PC端设备将不显示书签
+			}
+		</script>
+		<script>
+			function showFilter(str) {
+				if (str == "on") {
+					document.getElementById('layui-layer-shade12').style.display = "";
+				}
+				else {
+					document.getElementById('layui-layer-shade12').style.display = "none";
+				}
+			}
+		</script>
+
+	</form>
+
+
+
+</body>
+
+</html>
